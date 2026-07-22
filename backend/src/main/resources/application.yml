@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: postgres
+    password: siva@77B
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        '[format_sql]': true
+app:
+  whatsapp:
+    simulation-mode: true        # ← true for now, false when Interakt ready
+    api-url: https://api.interakt.ai/v1/public/message/
+    api-key: ${INTERAKT_API_KEY:dummy-key}
+    business-number: ${WA_BUSINESS_NUMBER:+910000000000}
+    owner-phone: ${OWNER_PHONE:+919999999999}
+  ai:
+    gemini:
+      api-key: AIzaSyD84OchUTLxODCRdoQqc-PQIApyQWbkRvc
+      model: gemini-3-flash-preview
